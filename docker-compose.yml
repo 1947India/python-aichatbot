@@ -7,11 +7,17 @@ services:
       - "8001:8001"
     volumes:
       - .:/app
+    environment:
+      - QDRANT_URL=http://qdrant_db:6333
+      - OLLAMA_HOST=http://ollama_svc:11434
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     env_file:
       - .env
     depends_on:
       - qdrant
       - mongodb
+      - ollama
 
   qdrant:
     image: qdrant/qdrant
@@ -32,5 +38,13 @@ services:
       - mongodb_data:/data/db
     restart: unless-stopped
 
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama_svc
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+
 volumes:
   mongodb_data:
+  ollama_data:
