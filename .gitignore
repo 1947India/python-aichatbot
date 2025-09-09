@@ -1,4 +1,5 @@
 .venv/
 .env
 file.log
-**__pycache__
+**__pycache__y
+y.pub
