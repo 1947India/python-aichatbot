@@ -110,13 +110,16 @@ async def process_delimited_file(
         if text_column not in df.columns:
             raise ValueError(f"Text column '{text_column}' not found. Available columns: {list(df.columns)}")
 
-        # Process the file (CSV/TSV)
+        # Process the file (CSV/TSV) with all available columns as additional payload
+        df = pd.read_csv(temp_file_path, sep=sep or '\t')
+        all_columns = [col for col in df.columns if col not in [text_column, id_column]]
+        
         points = await vector_service.process_delimited_file(
             temp_file_path,
             collection_name,
             text_column,
             id_column,
-            additional_columns,
+            all_columns,  # Include all other columns as additional payload
             sep,
         )
 
@@ -129,6 +132,7 @@ async def process_delimited_file(
             "details": {
                 "rows_processed": row_count,
                 "vectors_inserted": len(points) if points else 0,
+                "additional_columns_included": all_columns,
                 "collection_info": {
                     "name": collection_name,
                     "vectors_count": vectors_count

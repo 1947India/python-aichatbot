@@ -3,7 +3,7 @@ from ollama import Ollama
 
 class EmbeddingService:
     def __init__(self):
-        self.client = Ollama(model="llama2-7b")  # ya koi aur embedding model
+        self.client = Ollama(model="llama2-7b")  #mbedding ya koi aur e model
 
     def get_embedding(self, text: str):
         # Text ko vector me convert karna

@@ -35,7 +35,18 @@ class FileService:
                     logger.warning(f"Skipping row due to missing ID or Description: {row.to_dict()}")
                     continue
 
-                items.append(Item(id=item_id, description=description))
+                # Create item with all the new fields
+                items.append(Item(
+                    id=item_id,
+                    description=description,
+                    merk_schoen=str(row.get('Merk Schoen', '')),
+                    type_schoen=str(row.get('Type Schoen', '')),
+                    model_schoen=str(row.get('Model Schoen', '')),
+                    kleur_schoen=str(row.get('Kleur Schoen', '')),
+                    maat_schoen=str(row.get('Maat Schoen', '')),
+                    kruipneus=str(row.get('Met Kruipneus / Zonder Kruipneus', '')),
+                    veiligheidsklasse=str(row.get('Veiligheidsklasse', ''))
+                ))
             
             logger.info(f"Successfully parsed {len(items)} items from {file.filename}")
             return items
