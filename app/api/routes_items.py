@@ -1,5 +1,5 @@
 from fastapi import APIRouter, HTTPException, BackgroundTasks
-from typing import List, Dict, Any
+from typing import List, Dict, Any, Optional
 from app.core.logging import logger
 from app.models.item import Item, ItemProcessingResult
 # from app.services.ezbase_service import ezbase_service
@@ -50,8 +50,13 @@ async def process_items(items: List[Item], background_tasks: BackgroundTasks):
     return final_results
 class ChatRequest(BaseModel):
     user_input: str
+    limit: Optional[int] = 5
 
 @router.post("/chat")
 async def chat_with_ai(request: ChatRequest):
-    reply = await chatbot_service.get_response(request.user_input)
-    return {"reply": reply}
+    """
+    Chat endpoint that combines vector similarity search with AI responses.
+    Returns both the AI response and similar products found in the database.
+    """
+    response = await chatbot_service.get_response(request.user_input, limit=request.limit)
+    return response

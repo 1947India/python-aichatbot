@@ -150,3 +150,26 @@ class QdrantService:
         except Exception as e:
             logging.error(f"Error listing collections: {str(e)}")
             return []
+
+    def search_points(self, collection_name: str, query_vector: List[float], limit: int = 10) -> List[Dict[str, Any]]:
+        """Search for similar vectors in the collection"""
+        try:
+            search_results = self.client.search(
+                collection_name=collection_name,
+                query_vector=query_vector,
+                limit=limit,
+                with_payload=True,
+                with_vectors=False
+            )
+            
+            return [
+                {
+                    "id": str(point.id),
+                    "score": point.score,
+                    "payload": point.payload
+                }
+                for point in search_results
+            ]
+        except Exception as e:
+            logging.error(f"Error searching points: {str(e)}")
+            return []
